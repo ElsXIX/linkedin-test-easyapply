@@ -90,10 +90,22 @@ Several implementation choices were made intentionally.
 
 ---
 
-## 7. Conclusion
+## 7. Conclusion & CI/CD
 
 The framework successfully validates the Easy Apply workflow while avoiding side effects on the LinkedIn account.
 
 The main challenge is not Playwright itself but LinkedIn's anti-automation mechanisms.
 
 For production systems, a dedicated test environment is recommended over automation against the live website.
+
+CI/DC & Maintaince 
+
+- Static checks (typecheck + test listing) run on every push — no LinkedIn access needed.
+- E2E runs on a schedule (nightly/weekly), never per-PR: sessions are invalidated
+  by LinkedIn under frequent automation.
+- Login stays outside CI (captcha needs a human; datacenter IPs get flagged).
+  A session created locally is injected into CI via an encrypted secret.
+- CI must distinguish "blocked by LinkedIn" from "test bug": the "Not logged in"
+  failure maps to its own status and is excluded from the pass rate.
+- Locators are reviewed monthly even when green — LinkedIn A/B tests its UI per account.
+- For a real product, a controlled test environment is preferred over live automation.
