@@ -1,0 +1,29 @@
+{
+  "name": "linkedin-easyapply-tests",
+  "version": "1.0.0",
+  "description": "Playwright automation for testing LinkedIn Easy Apply flow (QA exercise)",
+  "scripts": {
+    "install:browsers": "playwright install chromium webkit msedge",
+
+    "typecheck": "tsc --noEmit",
+    "login": "playwright test --project=setup",
+
+    "test": "playwright test",
+    "test:chrome": "playwright test --project=chromium-desktop",
+    "test:edge": "playwright test --project=edge-desktop",
+    "test:mobile:iphone": "playwright test --project=mobile-iphone13",
+    "test:mobile:galaxy": "playwright test --project=mobile-galaxy-s9",
+
+    "test:user1": "cross-env TEST_USER=user1 playwright test",
+    "test:user2": "cross-env TEST_USER=user2 playwright test",
+
+    "report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.46.0",
+    "@types/node": "^20.14.9",
+    "cross-env": "^7.0.3",
+    "dotenv": "^16.4.5",
+    "typescript": "^5.5.4"
+  }
+}
